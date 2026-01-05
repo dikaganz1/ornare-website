@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ornare — Handmade Accessories • Elegant & Unique</title>
+
+  <meta name="description" content="Ornare — Aksesori handmade elegan & unik. Clay jewelry, wire rings, dan custom handcrafted accessories dengan sentuhan personal.">
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+ --bg:#ffffff;
+ --card:#ffffff;
+ --text:#0a1f44;
+ --accent:#0f3fa8;
+}
+
+body.dark{
+ --bg:#0b1428;
+ --card:#101d3a;
+ --text:#ffffff;
+ --accent:#7ea2ff;
+}
+
+*{box-sizing:border-box;}
+
+body{
+ margin:0;
+ font-family:"Poppins",sans-serif;
+ color:var(--text);
+ background:var(--bg);
+ transition:.4s ease;
+}
+
+/* artisan texture */
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ background:
+   url("https://www.transparenttextures.com/patterns/paper-fibers.png"),
+   linear-gradient(180deg,#ffffff,#f5f6ff);
+ opacity:.7;
+}
+
+body.dark::before{opacity:.25}
+
+/* NAV */
+
+nav{
+ position:sticky;
+ top:0;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:14px 38px;
+ background:rgba(255,255,255,.8);
+ backdrop-filter:blur(10px);
+ border-bottom:1px solid rgba(0,0,0,.05);
+ z-index:20;
+}
+
+body.dark nav{background:rgba(10,20,40,.65)}
+
+.logo img{height:40px}
+
+.toggle{
+ border:1px solid rgba(0,0,0,.3);
+ padding:7px 14px;
+ border-radius:30px;
+ font-size:12px;
+ cursor:pointer;
+ background:white;
+}
+
+body.dark .toggle{
+ background:#0f1d3d;
+ color:white;
+ border-color:#3f5178;
+}
+
+/* HERO */
+
+.hero{
+ text-align:center;
+ padding:110px 20px 70px;
+}
+
+.hero h1{
+ font-family:"Cormorant Garamond";
+ font-size:46px;
+}
+
+.cta{
+ padding:14px 28px;
+ border-radius:30px;
+ border:none;
+ color:white;
+ background:linear-gradient(135deg,#0a1f88,#0d2b6a);
+ cursor:pointer;
+}
+
+/* TITLES */
+
+.section-title{
+ text-align:center;
+ font-family:"Cormorant Garamond";
+ font-size:34px;
+ margin-bottom:4px;
+}
+
+.section-sub{
+ text-align:center;
+ opacity:.7;
+ margin-bottom:20px;
+}
+
+/* PRODUCTS */
+
+.products{
+ max-width:1100px;
+ margin:auto;
+ padding:20px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:26px;
+}
+
+/* CARD */
+
+.card{
+ background:var(--card);
+ border-radius:18px;
+ padding:18px;
+ box-shadow:0 4px 10px rgba(0,0,0,.05),
+             0 25px 45px rgba(0,0,0,.08);
+ transform-style:preserve-3d;
+ transition:.35s;
+ position:relative;
+ overflow:hidden;
+}
+
+.card:hover{
+ transform:translateY(-6px) rotateX(3deg);
+}
+
+/* inner */
+
+.inner{
+ background:rgba(255,255,255,.95);
+ border-radius:14px;
+ padding:12px;
+}
+
+body.dark .inner{background:rgba(20,30,60,.9)}
+
+/* ribbon */
+
+.ribbon{
+ position:absolute;
+ top:16px;
+ right:-36px;
+ background:#0f3fa8;
+ color:white;
+ padding:6px 50px;
+ transform:rotate(35deg);
+ font-size:11px;
+ box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+body.dark .ribbon{background:#7a95ff}
+
+/* image */
+
+.card img{
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border-radius:12px;
+}
+
+/* price */
+
+.price{
+ color:var(--accent);
+ font-weight:700;
+}
+
+/* button */
+
+.buy{
+ width:100%;
+ padding:13px;
+ border:none;
+ border-radius:12px;
+ color:white;
+ background:linear-gradient(135deg,#0a1f88,#0d2b6a);
+ cursor:pointer;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+ background:rgba(0,0,0,.03);
+ padding:60px 18px;
+ text-align:center;
+}
+
+body.dark .testimonials{background:#0d1832}
+
+.slider{
+ max-width:780px;
+ margin:auto;
+}
+
+.quote{
+ display:none;
+ background:var(--card);
+ padding:20px;
+ border-radius:16px;
+ box-shadow:0 10px 30px rgba(0,0,0,.08);
+ font-style:italic;
+}
+
+.quote.active{display:block}
+
+/* FOOTER */
+
+footer{
+ text-align:center;
+ padding:40px;
+ opacity:.8;
+}
+
+footer a{
+ color:var(--accent);
+ text-decoration:none;
+}
+
+</style>
+
+<script>
+
+function order(p,h){
+ const phone="6282248529299";
+ const msg=`Halo Ornare!%0ASaya ingin memesan:%0A${p}%0AHarga: Rp ${h}`;
+ window.open(`https://wa.me/${phone}?text=${msg}`);
+}
+
+/* Dark mode toggle */
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+ const toggle=document.getElementById("toggle");
+
+ toggle.onclick=()=>{
+  document.body.classList.toggle("dark");
+
+  toggle.innerText=
+   document.body.classList.contains("dark")
+   ? "Light Mode"
+   : "Dark Mode";
+ };
+
+ /* testimonial slider */
+
+ let i=0;
+ const quotes=document.querySelectorAll(".quote");
+
+ setInterval(()=>{
+  quotes[i].classList.remove("active");
+  i=(i+1)%quotes.length;
+  quotes[i].classList.add("active");
+ },4000);
+
+});
+
+</script>
+
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">
+  <img src="logo-ornare.png">
+ </div>
+
+ <div class="toggle" id="toggle">Dark Mode</div>
+</nav>
+
+<section class="hero">
+ <h1>Aksesori Handmade Bernuansa Elegan</h1>
+ <p>Setiap karya dibuat perlahan — dengan cinta dan detail.</p>
+
+ <button class="cta" onclick="order('Tanya Produk','-')">Chat Sekarang</button>
+</section>
+
+<h2 class="section-title">Koleksi Ornare</h2>
+<p class="section-sub">Luxury handmade crafted with care</p>
+
+<section class="products">
+
+ <div class="card">
+  <div class="ribbon">Clay Collection</div>
+
+  <div class="inner">
+   <img src="https://res.cloudinary.com/dwehgkuxv/image/upload/v1767610906/kalung_clay_ph5ewt.jpg">
+
+   <h3>Kalung Clay</h3>
+   <p class="price">Rp 25.000</p>
+   <p>Playful • Handmade • Elegant</p>
+
+   <button class="buy" onclick="order('Kalung Clay','25.000')">Beli via WhatsApp</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <div class="ribbon">Wire Jewelry</div>
+
+  <div class="inner">
+   <img src="https://res.cloudinary.com/dwehgkuxv/image/upload/v1767633501/cincin_kawat_oev8d4.jpg">
+
+   <h3>Cincin Kawat</h3>
+   <p class="price">Rp 10.000</p>
+   <p>Simple • Meaningful • Elegant</p>
+
+   <button class="buy" onclick="order('Cincin Kawat','10.000')">Beli via WhatsApp</button>
+  </div>
+ </div>
+
+</section>
+
+
+<section class="testimonials">
+
+ <h2 class="section-title">Apa Kata Mereka</h2>
+
+ <div class="slider">
+
+  <p class="quote active">
+   “Kualitasnya bagus banget! Bener-bener handmade & rapi.”
+  </p>
+
+  <p class="quote">
+   “Kalungnya unik, teman-teman langsung notice”
+  </p>
+
+  <p class="quote">
+   “Ownernya ramah, dan bisa custom. Love!”
+  </p>
+
+ </div>
+
+</section>
+
+
+<footer>
+ © Ornare — Handmade With Love ✨<br>
+ Instagram: <a href="#">@ornare.official____</a>
+</footer>
+
+</body>
+</html>
